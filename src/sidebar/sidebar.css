@@ -15,6 +15,69 @@
   --row-hover: color-mix(in srgb, var(--vscode-foreground, #616161) 8%, transparent);
 }
 
+/* Everything under Open Agents: the Chats/Projects sections, or the hosts. */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Open Agents: running agents across every project, above the rest. Scrolls on its own once long. */
+.open-agents {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 auto;
+  max-height: 35%;
+  min-height: 0;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--vscode-sideBarSectionHeader-border, var(--vscode-widget-border, transparent));
+}
+
+.open-agents-list {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sidebar-title.toggle {
+  cursor: pointer;
+  outline-offset: -1px;
+}
+
+.sidebar-title-badge {
+  margin: 0 6px;
+  font-size: 11px;
+  color: var(--vscode-descriptionForeground);
+}
+
+.open-agent-row {
+  padding-left: 20px;
+  font-size: 13px;
+}
+
+.open-agent-row[aria-current="true"] {
+  background: var(--vscode-list-inactiveSelectionBackground);
+  color: var(--vscode-list-inactiveSelectionForeground, inherit);
+}
+
+.open-agent-title {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The project, dimmed after the title like VS Code's folder after a file name. Gives way first. */
+.open-agent-where {
+  flex: 1 1 0;
+  min-width: 0;
+  margin-left: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  color: var(--vscode-descriptionForeground);
+}
+
 .sidebar-title {
   display: flex;
   align-items: center;

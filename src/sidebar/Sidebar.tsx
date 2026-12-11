@@ -9,6 +9,7 @@ import { findThread, hostLabel, hostSections, sidebarSections, useAppStore, type
 import { ContextMenu, type MenuItem } from "./ContextMenu";
 import { beginDragReorder } from "./dragReorder";
 import { GroupSection, groupColorVar } from "./GroupSection";
+import { OpenAgents } from "./OpenAgents";
 import { CHATS_LABEL, ProjectRow } from "./ProjectRow";
 import { SectionHeader } from "./SectionHeader";
 import "./sidebar.css";
@@ -282,8 +283,11 @@ export function Sidebar({ unread }: SidebarProps) {
   }
 
   return (
-    <nav className="sidebar" aria-label="Projects">
-      {body}
+    <div className="sidebar">
+      <OpenAgents unread={unread} onThreadMenu={onThreadMenu} />
+      <nav className="sidebar-nav" aria-label="Projects">
+        {body}
+      </nav>
       {menu && <ContextMenu {...menu} onClose={closeMenu} />}
       {browseHost && (
         <FolderBrowser
@@ -295,7 +299,7 @@ export function Sidebar({ unread }: SidebarProps) {
           }}
         />
       )}
-    </nav>
+    </div>
   );
 }
 

@@ -89,6 +89,31 @@ async function stopThread(threadId: string): Promise<void> {
 }
 
 /**
+ * Stops the thread's `claude` and nothing else: the thread, its session and its terminals stay, and
+ * the next message starts it again. Asks first when that would cut off a turn.
+ */
+export async function stopAgent(threadId: string): Promise<void> {
+  const found = findThread(useAppStore.getState(), threadId);
+  if (!found || found.thread.terminal) return;
+  const { status } = getRuntime(threadId);
+  if (status === "working" || status === "awaiting_user") {
+    const ok = await ask(`"${found.thread.title}" is still running. Stopping it ends the current turn.`, {
+      title: "Stop agent?",
+      kind: "warning",
+      okLabel: "Stop",
+      cancelLabel: "Cancel",
+    });
+    if (!ok) return;
+  }
+  try {
+    await claudeStop(threadId);
+  } catch (err) {
+    console.warn(`claude_stop(${threadId}) failed`, err);
+  }
+  forgetStarted(threadId);
+}
+
+/**
  * Restarts the thread's `claude`, resuming its session, so it reloads what it only reads at startup:
  * MCP servers and their connections, settings, CLAUDE.md. Asks first when that would cut off a turn.
  */
